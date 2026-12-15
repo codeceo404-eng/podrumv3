@@ -3,60 +3,128 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10151c">
 <title>Podrum d.o.o.</title>
 <style>
+  :root { --bg: #10151c; --karta: #1a222d; --rub: #2a3544; --tekst: #eaf0f6;
+          --tih: #9aa9ba; --zelena: #4ade80; --zuta: #fbbf24;
+          --plava: #60a5fa; --crvena: #f87171; }
   * { box-sizing: border-box; }
-  body { margin: 0 auto; max-width: 520px; padding: 0 12px 110px;
-         background: #0d120e; color: #cfe3d2; font: 15px/1.35 monospace; }
-  header { position: sticky; top: 0; background: #0d120e; padding: 10px 0;
-           border-bottom: 1px solid #2c3a2f; z-index: 1; }
-  h2 { font-size: 15px; margin: 14px 0 8px; color: #e8c547; }
-  #novac { font-size: 26px; font-weight: bold; color: #6ee787; }
-  #traka { height: 8px; background: #26302a; border-radius: 4px;
-           overflow: hidden; margin: 6px 0 3px; }
-  #puno { height: 100%; width: 0; background: #e8c547; }
-  .malo { font-size: 13px; color: #9db3a1; }
-  #crtez { font: min(2.3vw, 11.5px)/1.25 monospace; color: #6ee787;
-           margin: 12px 0; overflow: hidden; }
-  #poruka { color: #e8c547; min-height: 42px; }
-  button { font: inherit; color: inherit; background: #18201a;
-           border: 1px solid #2c3a2f; border-radius: 8px; padding: 10px;
-           width: 100%; margin-bottom: 8px; text-align: left;
+  body { margin: 0; background: var(--bg); color: var(--tekst);
+         font: 16px/1.35 system-ui, sans-serif;
+         font-variant-numeric: tabular-nums; }
+  .okvir { max-width: 1100px; margin: 0 auto; padding: 0 14px 200px; }
+  .red { display: flex; justify-content: space-between; gap: 10px; }
+  .tih { font-size: 13px; color: var(--tih); }
+  header { position: sticky; top: 0; z-index: 1; background: var(--bg);
+           padding: 10px 0; }
+  #novac { text-align: center; font-size: 34px; font-weight: 700;
+           margin-top: 4px; line-height: 1.15; }
+  #zarada { text-align: center; color: var(--zelena); margin-bottom: 6px; }
+  .crta { height: 5px; border-radius: 3px; background: var(--rub);
+          overflow: hidden; margin-top: 6px; }
+  .crta div { height: 100%; width: 0; background: var(--plava); }
+  #traka { height: 9px; }
+  #traka div { background: var(--zuta); }
+  .manjak #traka div { background: var(--crvena); }
+  .manjak #struja { color: var(--crvena); font-weight: 600; }
+
+  #scena { display: block; width: 100%; max-width: 640px; margin: 4px auto 14px;
+           border-radius: 14px; border: 1px solid var(--rub); }
+  .t { fill: #54718f; } .t2 { fill: #2b3d51; }
+  .l { fill: var(--zelena); animation: zmigaj 1.6s infinite steps(1); }
+  .manjak .l { fill: var(--crvena); animation-duration: 4s; }
+  @keyframes zmigaj { 0%, 55% { opacity: 1; } 56%, 100% { opacity: .2; } }
+  @media (prefers-reduced-motion: reduce) { .l { animation: none; } }
+
+  button { font: inherit; color: inherit; border: 0; cursor: pointer;
            touch-action: manipulation; user-select: none;
            -webkit-user-select: none; }
-  button.moze { border-color: #6ee787; background: #1b3322; }
-  button:active { filter: brightness(1.4); }
-  .red { display: flex; justify-content: space-between; gap: 10px; }
-  .manjak #puno { background: #ff6b5e; }
-  .manjak #crtez, .manjak #struja { color: #ff6b5e; }
-  #dno { position: fixed; left: 0; right: 0; bottom: 0; background: #0d120e;
-         padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
-  #klik { display: block; max-width: 496px; margin: 0 auto; padding: 18px;
-          text-align: center; font-size: 19px; font-weight: bold;
-          background: #6ee787; color: #0d120e; border: 0; }
+  button:active { filter: brightness(1.25); }
+  button:focus-visible { outline: 2px solid var(--plava); outline-offset: 2px; }
+  h2 { font-size: 17px; margin: 0 0 10px; }
+  .karta { display: flex; align-items: center; gap: 12px; width: 100%;
+           text-align: left; background: var(--karta); border-radius: 14px;
+           border: 1px solid var(--rub); padding: 11px; margin-bottom: 8px; }
+  .ikona { flex: none; width: 42px; height: 42px; border-radius: 10px;
+           background: var(--bg); display: flex; align-items: center;
+           justify-content: center; font-size: 22px; }
+  .sredina { flex: 1; min-width: 0; }
+  .ime { font-weight: 600; }
+  .kom { color: var(--plava); font-weight: 600; }
+  .cijena { flex: none; font-size: 14px; padding: 7px 10px;
+            border-radius: 9px; background: var(--rub); color: var(--tih); }
+  .moze .cijena { background: var(--zelena); color: #06240f; font-weight: 700; }
+  .radi .cijena { background: none; color: var(--zelena); font-weight: 600; }
+  .skriveno { opacity: .6; }
+  #kolicine { display: flex; gap: 4px; background: var(--karta); padding: 4px;
+              border-radius: 10px; }
+  #kolicine button { background: none; border-radius: 7px; padding: 6px 14px;
+                     font-size: 14px; color: var(--tih); }
+  #kolicine [aria-pressed=true] { background: var(--plava); color: #06182f;
+                                  font-weight: 700; }
+  #brisi { background: none; color: var(--tih); font-size: 13px;
+           padding: 12px 0; text-decoration: underline; }
+
+  #dno { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2;
+         background: var(--bg); border-top: 1px solid var(--rub);
+         padding: 8px 14px calc(6px + env(safe-area-inset-bottom)); }
+  #dno > * { max-width: 600px; margin-left: auto; margin-right: auto; }
+  #poruka { text-align: center; font-size: 13px; color: var(--zuta);
+            min-height: 18px; margin-bottom: 7px; }
+  #klik { display: block; width: 100%; padding: 16px; border-radius: 14px;
+          font-size: 19px; font-weight: 700; background: var(--zelena);
+          color: #06240f; }
+  #tabovi { display: flex; margin-top: 5px; }
+  #tabovi button { flex: 1; background: none; padding: 6px 0; font-size: 12px;
+                   color: var(--tih); position: relative; }
+  #tabovi span { display: block; font-size: 20px; }
+  #tabovi [aria-pressed=true] { color: var(--plava); font-weight: 700; }
+  #tabovi .tocka::after { content: ""; position: absolute; top: 6px;
+    left: calc(50% + 14px); width: 8px; height: 8px; border-radius: 50%;
+    background: var(--zelena); }
+
+  @media (max-width: 899px) {
+    section { display: none; }
+    [data-tab=oprema] #s-oprema, [data-tab=radnici] #s-radnici,
+    [data-tab=firma] #s-firma { display: block; }
+  }
+  @media (min-width: 900px) {
+    main { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 20px; }
+    #tabovi { display: none; }
+  }
 </style>
 </head>
-<body>
-<header>
-  <div class="red malo"><span id="mjesto"></span><span id="investitori"></span></div>
-  <div id="novac"></div>
-  <div id="zarada"></div>
-  <div id="traka"><div id="puno"></div></div>
-  <div id="struja" class="malo"></div>
-</header>
-<pre id="crtez"></pre>
-<div id="poruka"></div>
-<h2>Oprema</h2>
-<button id="kolicina"></button>
-<div id="oprema"></div>
-<button id="jacaStruja"></button>
-<h2>Radnici</h2>
-<div id="radnici"></div>
-<h2>Firma</h2>
-<button id="prodaj"></button>
-<button id="seli"></button>
-<button id="brisi" class="malo">Izbriši igru i kreni od nule</button>
-<div id="dno"><button id="klik"></button></div>
+<body data-tab="oprema">
+<div class="okvir">
+  <header>
+    <div class="red tih"><span id="mjesto"></span><span id="investitori"></span></div>
+    <div id="novac"></div>
+    <div id="zarada"></div>
+    <div class="red tih"><span>⚡ Struja</span><span id="struja"></span></div>
+    <div id="traka" class="crta"><div></div></div>
+  </header>
+  <svg id="scena" viewBox="0 0 320 112" aria-hidden="true"></svg>
+  <main>
+    <section id="s-oprema">
+      <div class="red" style="align-items:center;margin-bottom:10px">
+        <h2 style="margin:0">Oprema</h2>
+        <div id="kolicine"></div>
+      </div>
+    </section>
+    <section id="s-radnici"><h2>Radnici</h2></section>
+    <section id="s-firma"><h2>Firma</h2></section>
+  </main>
+</div>
+<div id="dno">
+  <div id="poruka"></div>
+  <button id="klik"></button>
+  <nav id="tabovi">
+    <button data-t="oprema"><span>🖥️</span>Oprema</button>
+    <button data-t="radnici"><span>👷</span>Radnici</button>
+    <button data-t="firma"><span>🏢</span>Firma</button>
+  </nav>
+</div>
 
 <script>
 const KLJUC = "podrum", RAST = 1.15, PRAG = 25, MAX_ODSUTNOST = 8 * 3600;
@@ -64,29 +132,61 @@ const KOLICINE = [1, 10, "max"];
 const KLIKOVA_STUDENTA = 2;      // po sekundi
 const CIJENA_ELEKTRICARA = 20000, CIJENA_NABAVLJACA = 50000;
 
-// početna cijena, zarada/s, kW, izgled (o = lampica)
+// početna cijena, zarada/s, kW
 const OPREMA = [
-  [10, 0.5, 0.1, "[_o_]"], [100, 4, 0.5, "[|o|]"],
-  [1200, 32, 3, "[=oo]"], [14000, 240, 15, "/ooo\\"],
-  [170000, 1800, 80, "{ooo}"], [2e6, 14000, 400, "<ooo>"],
-  [25e6, 110000, 2000, "~ooo~"], [350e6, 900000, 10000, "(ooo)"],
+  [10, 0.5, 0.1], [100, 4, 0.5], [1200, 32, 3], [14000, 240, 15],
+  [170000, 1800, 80], [2e6, 14000, 400], [25e6, 110000, 2000],
+  [350e6, 900000, 10000],
 ];
 const LOKACIJE = [
-  { ime: "Podrum", uvjet: 0, zarada: 1, struja: 1, strop: "========",
+  { ime: "Podrum", uvjet: 0, zarada: 1, struja: 1,
+    ikone: ["💻", "🖥️", "🗄️", "🏠", "🏢", "🏭", "🌊", "🌙"],
     oprema: ["Stari laptop", "Gaming PC", "Rack u podrumu",
       "Susjedova garaža", "Server sala", "Podatkovni centar",
-      "Podmorski kabel", "Server na Mjesecu"] },
-  { ime: "Mars", uvjet: 1e10, zarada: 5, struja: 2, strop: " .   *  ",
+      "Podmorski kabel", "Server na Mjesecu"],
+    pozadina: `<rect width="320" height="112" fill="#252d38"/>
+      <path d="M0 22H320M0 44H320M0 66H320M0 88H320M40 0V22M120 0V22M200 0V22
+        M280 0V22M80 22V44M160 22V44M240 22V44M40 44V66M120 44V66M200 44V66
+        M280 44V66M80 66V88M160 66V88M240 66V88" stroke="#1d242d" fill="none"/>
+      <path d="M160 0V10" stroke="#8a97a6"/><circle cx="160" cy="14" r="4" fill="#fde68a"/>
+      <rect y="102" width="320" height="10" fill="#151a21"/>` },
+  { ime: "Mars", uvjet: 1e10, zarada: 5, struja: 2,
+    ikone: ["🚙", "🛖", "🗄️", "🌋", "🧊", "🏭", "📡", "🛰️"],
     oprema: ["Rover s WiFi-jem", "Kupola s PC-ima", "Crveni rack",
       "Garaža u krateru", "Ledena sala", "Vulkanski centar",
-      "Kabel do Zemlje", "Server na Fobosu"] },
-  { ime: "Crna rupa", uvjet: 1e13, zarada: 25, struja: 4, strop: "~ @ ~ . ",
+      "Kabel do Zemlje", "Server na Fobosu"],
+    pozadina: `<rect width="320" height="112" fill="#3b1a16"/>
+      <g fill="#f5d0b5"><circle cx="30" cy="14" r="1"/><circle cx="96" cy="24" r="1"/>
+      <circle cx="150" cy="9" r="1"/><circle cx="214" cy="20" r="1"/></g>
+      <circle cx="284" cy="18" r="7" fill="#7cb4e8"/>
+      <path d="M0 80L60 52L120 82L190 46L260 80L320 58V112H0Z" fill="#6b2c1f"/>
+      <rect y="102" width="320" height="10" fill="#8f3f2a"/>` },
+  { ime: "Crna rupa", uvjet: 1e13, zarada: 25, struja: 4,
+    ikone: ["💻", "🪐", "🛰️", "⏳", "🔥", "⭐", "🌀", "🔆"],
     oprema: ["Svemirski laptop", "Gravitacijski PC", "Rack u orbiti",
       "Vremenska garaža", "Plazma sala", "Zvjezdani centar",
-      "Crvotočina", "Dysonova sfera"] },
+      "Crvotočina", "Dysonova sfera"],
+    pozadina: `<rect width="320" height="112" fill="#0d0919"/>
+      <ellipse cx="160" cy="42" rx="92" ry="17" fill="none" stroke="#f59e0b" stroke-width="5"/>
+      <circle cx="160" cy="42" r="25" fill="#000" stroke="#fcd34d" stroke-width="2"/>
+      <g fill="#fff"><circle cx="24" cy="18" r="1"/><circle cx="60" cy="70" r="1"/>
+      <circle cx="262" cy="14" r="1"/><circle cx="300" cy="62" r="1"/></g>
+      <rect y="102" width="320" height="10" fill="#241a3d"/>` },
 ];
 const IZVORI = ["Produžni kabel", "Jači osigurač", "Agregat",
   "Solarni paneli", "Vjetrenjače", "Hidroelektrana", "Nuklearka", "Fuzija"];
+
+// izgled jednog komada u sceni (32x16) i položaji lampica
+const CRTEZI = [
+  [`<rect class="t" x="7" y="1" width="18" height="10" rx="1"/><rect class="t2" x="9" y="3" width="14" height="6"/><rect class="t" x="3" y="12" width="26" height="3" rx="1"/>`, [[16, 6]]],
+  [`<rect class="t" x="3" y="1" width="9" height="14" rx="1"/><rect class="t" x="14" y="2" width="15" height="10" rx="1"/><rect class="t2" x="16" y="4" width="11" height="6"/><rect class="t" x="19" y="12" width="5" height="3"/>`, [[7, 5], [7, 10]]],
+  [`<rect class="t" x="3" y="1" width="26" height="14" rx="1"/><rect class="t2" x="5" y="3" width="22" height="4"/><rect class="t2" x="5" y="9" width="22" height="4"/>`, [[8, 5], [12, 5], [8, 11], [12, 11]]],
+  [`<path class="t" d="M2 7L16 0L30 7Z"/><rect class="t" x="4" y="7" width="24" height="8"/><rect class="t2" x="8" y="9" width="16" height="6"/>`, [[12, 12], [16, 12], [20, 12]]],
+  [`<rect class="t" x="2" y="1" width="8" height="14"/><rect class="t" x="12" y="1" width="8" height="14"/><rect class="t" x="22" y="1" width="8" height="14"/>`, [[6, 4], [16, 8], [26, 4], [6, 11], [26, 11]]],
+  [`<rect class="t" x="2" y="4" width="28" height="11"/><rect class="t2" x="6" y="0" width="5" height="4"/><rect class="t2" x="21" y="0" width="5" height="4"/>`, [[7, 8], [13, 8], [19, 8], [25, 8], [10, 12], [22, 12]]],
+  [`<rect class="t2" x="1" y="3" width="30" height="10" rx="5"/><path d="M4 8Q10 2 16 8T28 8" fill="none" stroke="#54718f" stroke-width="2"/>`, [[6, 8], [16, 8], [26, 8]]],
+  [`<path class="t" d="M3 15A13 13 0 0 1 29 15Z"/><path d="M16 3V0" stroke="#54718f"/>`, [[16, 6], [10, 11], [16, 11], [22, 11]]],
+];
 
 const el = id => document.getElementById(id);
 const novaFirma = () =>
@@ -108,6 +208,7 @@ function oblik(n) {
   }
   return (n * 1e15).toExponential(2);
 }
+const kratko = n => oblik(n).replace(/,0+(?= |$)/, "");   // 300,0 -> 300
 
 // --- računica ---
 const mjesto = () => LOKACIJE[s.lokacija];
@@ -141,7 +242,7 @@ function dodaj(iznos) { s.novac += iznos; s.zarada += iznos; }
 
 function plati(iznos) {
   if (!moze(iznos)) {
-    poruka = `Fali ti ${oblik(iznos - s.novac)} €.`;
+    poruka = `Fali ti ${kratko(iznos - s.novac)} €.`;
     return false;
   }
   s.novac = Math.max(0, s.novac - iznos);
@@ -161,23 +262,24 @@ function kupi(i) {
 function kupiStruju() {
   if (!plati(cijenaStruje())) return;
   s.struja++;
-  poruka = `Struja pojačana na ${oblik(kapacitet())} kW.`;
+  poruka = `Struja pojačana na ${kratko(kapacitet())} kW.`;
 }
 
 function prodaj() {
   const novi = noviInvestitori();
   if (novi < 1) { poruka = "Za prodaju firme prvo zaradi 1 mil. €."; return; }
-  if (!confirm(`Krećeš ispočetka uz trajnih +${novi * 10}% zarade. Radnici ostaju. Prodaješ?`)) return;
+  if (!confirm(`Krećeš ispočetka uz +${novi * 10}% zarade. Radnici ostaju. Prodaješ?`)) return;
   s.investitori += novi;
   Object.assign(s, novaFirma());
   poruka = `Firma prodana! Novih investitora: ${novi}.`;
+  spremi();
 }
 
 function seli() {
   const novo = LOKACIJE[s.lokacija + 1];
   if (!novo) return;
   if (s.zarada < novo.uvjet) {
-    poruka = `${novo.ime}: u ovoj firmi moraš zaraditi ${oblik(novo.uvjet)} €.`;
+    poruka = `${novo.ime}: u ovoj firmi moraš zaraditi ${kratko(novo.uvjet)} €.`;
     return;
   }
   if (!confirm(`Nova lokacija: ${novo.ime}. Investitori i njihov bonus nestaju. Seliš se?`)) return;
@@ -185,55 +287,31 @@ function seli() {
   s.lokacija++;
   Object.assign(s, novaFirma());
   poruka = `Nova lokacija: ${novo.ime}! Zarada x${novo.zarada}, struja x${novo.struja}.`;
+  spremi();
 }
 
-// --- radnici ---
-const RADNICI = [
-  {
-    ime: "Student",
-    zaposlen: () => s.studenti > 0,
-    cijena: cijenaStudenta,
-    stanje: () => s.studenti + " kom",
-    opis: () => s.studenti
-      ? `Klika sam: ${oblik(odStudenata())} €/s`
-      : `Klika ${KLIKOVA_STUDENTA}x u sekundi`,
-    klik() {
-      if (!plati(cijenaStudenta())) return;
-      s.studenti++;
-      poruka = "Novi student lupa po gumbu umjesto tebe.";
-    },
-  },
-  {
-    ime: "Električar",
-    zaposlen: () => s.elektricar,
-    cijena: () => s.elektricar ? null : CIJENA_ELEKTRICARA,
-    stanje: () => s.elektricar ? "RADI" : "",
-    opis: () => "Sam pojačava struju",
-    klik() {
-      if (s.elektricar || !plati(CIJENA_ELEKTRICARA)) return;
-      s.elektricar = true;
-      poruka = "Električar zaposlen. Struja je sad njegova briga.";
-    },
-  },
-  {
-    ime: "Nabavljač",
-    zaposlen: () => s.nabavljac,
-    cijena: () => s.nabavljac ? null : CIJENA_NABAVLJACA,
-    stanje: () => !s.nabavljac ? "" : !s.nabavaRadi ? "PAUZA"
-      : ucinak() < 1 ? "ČEKA STRUJU" : "RADI",
-    opis: () => s.nabavljac
-      ? "Dodirni za pauzu ili nastavak" : "Sam kupuje najjeftiniju opremu",
-    klik() {
-      if (s.nabavljac) {
-        s.nabavaRadi = !s.nabavaRadi;
-        poruka = s.nabavaRadi ? "Nabavljač opet kupuje." : "Nabavljač je na pauzi.";
-      } else if (plati(CIJENA_NABAVLJACA)) {
-        s.nabavljac = s.nabavaRadi = true;
-        poruka = "Nabavljač zaposlen i već traži popuste.";
-      }
-    },
-  },
-];
+function zaposliStudenta() {
+  if (!plati(cijenaStudenta())) return;
+  s.studenti++;
+  poruka = "Novi student lupa po gumbu umjesto tebe.";
+}
+
+function zaposliElektricara() {
+  if (s.elektricar) { poruka = "Električar već radi."; return; }
+  if (!plati(CIJENA_ELEKTRICARA)) return;
+  s.elektricar = true;
+  poruka = "Električar zaposlen. Struja je sad njegova briga.";
+}
+
+function nabavljacKlik() {
+  if (s.nabavljac) {
+    s.nabavaRadi = !s.nabavaRadi;
+    poruka = s.nabavaRadi ? "Nabavljač opet kupuje." : "Nabavljač je na pauzi.";
+  } else if (plati(CIJENA_NABAVLJACA)) {
+    s.nabavljac = s.nabavaRadi = true;
+    poruka = "Nabavljač zaposlen i već traži popuste.";
+  }
+}
 
 function radniciRade() {       // jednom u sekundi
   if (s.elektricar && ucinak() < 1 && moze(cijenaStruje())) {
@@ -260,7 +338,7 @@ function korak() {
   // igra je bila zatvorena ili u pozadini: pola zarade, najviše 8 sati
   const dobitak = poSekundi() * Math.min(dt, MAX_ODSUTNOST) * 0.5;
   dodaj(dobitak);
-  if (dobitak > 0) poruka = `Dobro došao natrag! Zarađeno u odsutnosti: ${oblik(dobitak)} €`;
+  if (dobitak > 0) poruka = `Dobro došao natrag! Zarađeno u odsutnosti: ${kratko(dobitak)} €`;
 }
 
 function spremi() {
@@ -272,7 +350,7 @@ function ucitaj() {
   try {
     const spremljeno = JSON.parse(localStorage.getItem(KLJUC));
     if (!spremljeno) return;
-    const p = { ...novaIgra(), ...spremljeno };   // stare igre dobiju radnike
+    const p = { ...novaIgra(), ...spremljeno };
     const brojevi = [p.novac, p.zarada, p.struja, p.investitori,
       p.vrijeme, p.studenti, ...p.broj];
     if (p.broj.length === OPREMA.length && LOKACIJE[p.lokacija]
@@ -284,103 +362,190 @@ function ucitaj() {
 }
 
 // --- prikaz ---
-function napraviGumb(roditelj, naDodir) {
-  const g = document.createElement("button");
-  const dijelovi = [0, 1].map(k => {
-    const red = document.createElement("div");
-    red.className = k ? "red malo" : "red";
-    const a = document.createElement("span"), b = document.createElement("span");
-    red.append(a, b);
-    g.append(red);
-    return [a, b];
-  }).flat();
+function napravi(oznaka, klasa, roditelj) {
+  const e = document.createElement(oznaka);
+  e.className = klasa;
+  roditelj.append(e);
+  return e;
+}
+
+function karta(sekcija, naDodir) {
+  const g = napravi("button", "karta", el(sekcija));
+  const ikona = napravi("span", "ikona", g);
+  const sredina = napravi("div", "sredina", g);
+  const naslov = napravi("div", "", sredina);
+  const ime = napravi("span", "ime", naslov);
+  const kom = napravi("span", "kom", naslov);
+  const opis = napravi("div", "tih", sredina);
+  const crta = napravi("div", "crta", sredina);
+  const puno = napravi("div", "", crta);
+  const cij = napravi("span", "cijena", g);
   g.onclick = () => { naDodir(); prikazi(); };
-  el(roditelj).append(g);
-  return { g, pisi: (...t) => t.forEach((x, k) => { dijelovi[k].textContent = x; }) };
-}
-const gumbiOpreme = OPREMA.map((_, i) => napraviGumb("oprema", () => kupi(i)));
-const gumbiRadnika = RADNICI.map(r => napraviGumb("radnici", () => r.klik()));
-
-function prikazi() {
-  const u = ucinak(), m = mjesto();
-  document.body.classList.toggle("manjak", u < 1);
-  el("mjesto").textContent = "Lokacija: " + m.ime;
-  el("investitori").textContent =
-    `Investitori: ${s.investitori} (+${s.investitori * 10}%)`;
-  el("novac").textContent = oblik(s.novac) + " €";
-  el("zarada").textContent = oblik(poSekundi()) + " €/s";
-  el("puno").style.width = Math.min(100, 100 * potrosnja() / kapacitet()) + "%";
-  el("struja").textContent =
-    `Struja: ${oblik(potrosnja())} / ${oblik(kapacitet())} kW`
-    + (u < 1 ? `, PREMALO! Radiš na ${Math.round(u * 100)}%` : "");
-  el("poruka").textContent = poruka;
-  el("kolicina").textContent = `Kupuješ odjednom: ${KOLICINE[kolicina]} (promijeni)`;
-
-  gumbiOpreme.forEach(({ g, pisi }, i) => {
-    const otkriveno = s.broj[i] || s.zarada >= OPREMA[i][0] * 0.3;
-    g.style.display = otkriveno ? "" : "none";
-    if (!otkriveno) return;
-    const n = koliko(i), c = cijena(i, n);
-    g.classList.toggle("moze", moze(c));
-    pisi(`${i + 1}. ${m.oprema[i]}`, `${s.broj[i]} kom`,
-      `${oblik(zaradaOpreme(i))} €/s, ${oblik(trosi(i))} kW/kom, `
-      + `x2 za ${PRAG - s.broj[i] % PRAG}`,
-      `${oblik(c)} € (x${n})`);
-  });
-
-  gumbiRadnika.forEach(({ g, pisi }, i) => {
-    const r = RADNICI[i], c = r.cijena();
-    g.classList.toggle("moze", c !== null && moze(c));
-    pisi(r.ime, r.stanje(), r.opis(), c === null ? "" : oblik(c) + " €");
-  });
-
-  const izvor = IZVORI[Math.min(Math.floor(s.struja / 2), IZVORI.length - 1)];
-  el("jacaStruja").textContent =
-    `Struja x2 (${izvor}): ${oblik(cijenaStruje())} €`;
-  el("jacaStruja").classList.toggle("moze", moze(cijenaStruje()));
-  el("prodaj").textContent = `Prodaj firmu (+${noviInvestitori()} investitora)`;
-  el("prodaj").classList.toggle("moze", noviInvestitori() > 0);
-  const novo = LOKACIJE[s.lokacija + 1];
-  el("seli").style.display = novo ? "" : "none";
-  if (novo) {
-    el("seli").textContent =
-      `Seli: ${novo.ime} (${oblik(s.zarada)} / ${oblik(novo.uvjet)} €)`;
-    el("seli").classList.toggle("moze", s.zarada >= novo.uvjet);
-  }
-  el("klik").textContent = `ZARADI +${oblik(poKliku())} €`;
+  // d: ikona, ime, kom, opis, cijena, stanje (CSS klasa), posto
+  return d => {
+    g.style.display = d ? "" : "none";
+    if (!d) return;
+    g.className = "karta " + (d.stanje || "");
+    ikona.textContent = d.ikona;
+    ime.textContent = d.ime;
+    kom.textContent = d.kom ? ` x${d.kom}` : "";
+    opis.textContent = d.opis;
+    cij.textContent = d.cijena || "";
+    cij.style.display = d.cijena ? "" : "none";
+    crta.style.display = d.posto === undefined ? "none" : "";
+    puno.style.width = Math.min(100, d.posto || 0) + "%";
+  };
 }
 
-function sredina(tekst, znak) {
-  const lijevo = Math.floor((8 - tekst.length) / 2);
-  return tekst.padStart(tekst.length + lijevo, znak).padEnd(8, znak);
-}
+const karteOpreme = OPREMA.map((_, i) => karta("s-oprema", () => {
+  if (otkriveno(i)) kupi(i);
+  else poruka = `Otkrit ćeš ovo kad zaradiš ${kratko(OPREMA[i][0] * 0.3)} €.`;
+}));
+const kStruja = karta("s-oprema", kupiStruju);
+const kStudent = karta("s-radnici", zaposliStudenta);
+const kElektricar = karta("s-radnici", zaposliElektricara);
+const kNabavljac = karta("s-radnici", nabavljacKlik);
+const kProdaj = karta("s-firma", prodaj);
+const kSeli = karta("s-firma", seli);
 
-function crtaj() {
-  const u = ucinak();
-  const redovi = ["+" + mjesto().strop.repeat(OPREMA.length) + "+"];
-  for (const prag of [50, 25, 10, 1]) {
-    redovi.push("|" + OPREMA.map(([, , , izgled], i) => sredina(
-      s.broj[i] >= prag
-        ? izgled.replace(/o/g, () => Math.random() < 0.6 * u ? "*" : ".")
-        : "", " ")).join("") + "|");
-  }
-  redovi.push("|" + OPREMA.map((_, i) => sredina(String(i + 1), "_")).join("") + "|");
-  el("crtez").textContent = redovi.join("\n");
-}
-
-// --- pokretanje ---
-const naKlik = (id, f) => { el(id).onclick = () => { f(); prikazi(); }; };
-naKlik("klik", () => dodaj(poKliku()));
-naKlik("kolicina", () => { kolicina = (kolicina + 1) % KOLICINE.length; });
-naKlik("jacaStruja", kupiStruju);
-naKlik("prodaj", () => { prodaj(); spremi(); });
-naKlik("seli", () => { seli(); spremi(); });
-naKlik("brisi", () => {
+const brisi = napravi("button", "", el("s-firma"));
+brisi.id = "brisi";
+brisi.textContent = "Izbriši igru i kreni od nule";
+brisi.onclick = () => {
   if (!confirm("Stvarno obrisati cijelu igru?")) return;
   s = novaIgra();
   poruka = "Krećeš od nule.";
   spremi();
+  prikazi();
+};
+
+const gumbiKolicine = KOLICINE.map((k, i) => {
+  const g = napravi("button", "", el("kolicine"));
+  g.textContent = k === "max" ? "max" : "x" + k;
+  g.onclick = () => { kolicina = i; prikazi(); };
+  return g;
 });
+const tabovi = [...document.querySelectorAll("#tabovi button")];
+tabovi.forEach(g => {
+  g.onclick = () => {
+    document.body.dataset.tab = g.dataset.t;
+    scrollTo(0, 0);
+    prikazi();
+  };
+});
+
+const otkriveno = i => s.broj[i] > 0 || s.zarada >= OPREMA[i][0] * 0.3;
+const stanje = iznos => moze(iznos) ? "moze" : "";
+
+function prikazi() {
+  const u = ucinak(), m = mjesto();
+  document.body.classList.toggle("manjak", u < 1);
+  el("mjesto").textContent = "📍 " + m.ime;
+  el("investitori").textContent =
+    `🤝 Investitori: ${s.investitori} (+${s.investitori * 10}%)`;
+  el("novac").textContent = oblik(s.novac) + " €";
+  el("zarada").textContent = `+${oblik(poSekundi())} € u sekundi`;
+  el("struja").textContent = (u < 1 ? `Premalo, radiš na ${Math.round(u * 100)}%: ` : "")
+    + `${kratko(potrosnja())} / ${kratko(kapacitet())} kW`;
+  el("traka").firstElementChild.style.width =
+    Math.min(100, 100 * potrosnja() / kapacitet()) + "%";
+  el("poruka").textContent = poruka;
+  el("klik").textContent = `Zaradi +${oblik(poKliku())} €`;
+  gumbiKolicine.forEach((g, i) => g.setAttribute("aria-pressed", i === kolicina));
+
+  const sljedeca = OPREMA.findIndex((_, i) => !otkriveno(i));
+  karteOpreme.forEach((pisi, i) => {
+    if (!otkriveno(i)) {
+      pisi(i !== sljedeca ? null : {
+        ikona: "🔒", ime: "???", stanje: "skriveno",
+        opis: `Otkrivaš na ${kratko(OPREMA[i][0] * 0.3)} € zarade`,
+        posto: 100 * s.zarada / (OPREMA[i][0] * 0.3),
+      });
+      return;
+    }
+    const n = koliko(i), c = cijena(i, n);
+    pisi({
+      ikona: m.ikone[i], ime: m.oprema[i], kom: s.broj[i], stanje: stanje(c),
+      opis: s.broj[i]
+        ? `${oblik(zaradaOpreme(i))} €/s, ${kratko(trosi(i))} kW/kom`
+        : `Troši ${kratko(trosi(i))} kW`,
+      cijena: kratko(c) + " €" + (n > 1 ? ` (x${n})` : ""),
+      posto: 100 * (s.broj[i] % PRAG) / PRAG,
+    });
+  });
+
+  const izvor = IZVORI[Math.min(Math.floor(s.struja / 2), IZVORI.length - 1)];
+  kStruja({
+    ikona: "⚡", ime: "Pojačaj struju", stanje: stanje(cijenaStruje()),
+    opis: `${izvor}: ${kratko(kapacitet())} → ${kratko(2 * kapacitet())} kW`,
+    cijena: kratko(cijenaStruje()) + " €",
+  });
+  kStudent({
+    ikona: "🧑‍🎓", ime: "Student", kom: s.studenti, stanje: stanje(cijenaStudenta()),
+    opis: s.studenti ? `Klikaju za tebe: ${oblik(odStudenata())} €/s`
+      : `Klika umjesto tebe, ${KLIKOVA_STUDENTA}x u sekundi`,
+    cijena: kratko(cijenaStudenta()) + " €",
+  });
+  kElektricar({
+    ikona: "👨‍🔧", ime: "Električar", opis: "Sam pojačava struju kad zafali",
+    stanje: s.elektricar ? "radi" : stanje(CIJENA_ELEKTRICARA),
+    cijena: s.elektricar ? "Radi" : kratko(CIJENA_ELEKTRICARA) + " €",
+  });
+  kNabavljac({
+    ikona: "🛒", ime: "Nabavljač",
+    opis: s.nabavljac ? "Dodirni za pauzu ili nastavak"
+      : "Sam kupuje najjeftiniju opremu",
+    stanje: s.nabavljac ? (s.nabavaRadi ? "radi" : "") : stanje(CIJENA_NABAVLJACA),
+    cijena: !s.nabavljac ? kratko(CIJENA_NABAVLJACA) + " €"
+      : !s.nabavaRadi ? "Pauza" : u < 1 ? "Čeka struju" : "Radi",
+  });
+
+  const novi = noviInvestitori(), treba = (novi + 1) ** 2 * 1e6;
+  kProdaj({
+    ikona: "💰", ime: "Prodaj firmu", stanje: novi ? "moze" : "",
+    opis: `Sljedeći investitor na ${kratko(treba)} € zarade`,
+    cijena: `+${novi * 10}%`, posto: 100 * s.zarada / treba,
+  });
+  const novo = LOKACIJE[s.lokacija + 1], spremno = novo && s.zarada >= novo.uvjet;
+  kSeli(novo ? {
+    ikona: "🚀", ime: `Nova lokacija: ${novo.ime}`, stanje: spremno ? "moze" : "",
+    opis: `Zarada x${novo.zarada}, struja x${novo.struja}, bez starih investitora`,
+    cijena: spremno ? "Seli" : kratko(novo.uvjet) + " €",
+    posto: 100 * s.zarada / novo.uvjet,
+  } : null);
+
+  // zelena točka: na toj kartici ima nešto novo za kupiti
+  tabovi[1].classList.toggle("tocka", moze(cijenaStudenta())
+    || (!s.elektricar && moze(CIJENA_ELEKTRICARA))
+    || (!s.nabavljac && moze(CIJENA_NABAVLJACA)));
+  tabovi[2].classList.toggle("tocka", Boolean(spremno));
+  tabovi.forEach(g => g.setAttribute("aria-pressed",
+    g.dataset.t === document.body.dataset.tab));
+  nacrtajScenu();
+}
+
+let zadnjaScena = "";
+function nacrtajScenu() {
+  // stupac raste na 1, 10, 25 i 50 komada
+  const visine = s.broj.map(n => [1, 10, 25, 50].filter(p => n >= p).length);
+  const opis = s.lokacija + ":" + visine;
+  if (opis === zadnjaScena) return;      // crtaj samo kad se nešto promijeni
+  zadnjaScena = opis;
+  let svg = mjesto().pozadina, k = 0;
+  visine.forEach((v, i) => {
+    const [oblikKomada, lampice] = CRTEZI[i];
+    for (let kat = 0; kat < v; kat++) {
+      svg += `<g transform="translate(${4 + i * 40} ${87 - kat * 18})">${oblikKomada}`
+        + lampice.map(([x, y]) => `<circle class="l" cx="${x}" cy="${y}" r="1.3"
+            style="animation-delay:-${(k++ * 0.37 % 1.6).toFixed(2)}s"/>`).join("")
+        + "</g>";
+    }
+  });
+  el("scena").innerHTML = svg;
+}
+
+// --- pokretanje ---
+el("klik").onclick = () => { dodaj(poKliku()); prikazi(); };
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) { korak(); spremi(); }
 });
@@ -388,10 +553,8 @@ document.addEventListener("visibilitychange", () => {
 ucitaj();
 korak();
 prikazi();
-crtaj();
 setInterval(() => { korak(); prikazi(); }, 100);
 setInterval(radniciRade, 1000);
-setInterval(crtaj, 350);
 setInterval(spremi, 5000);
 </script>
 </body>
