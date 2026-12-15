@@ -3,85 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10151c">
+<meta name="theme-color" content="#0e1219">
 <title>Podrum d.o.o.</title>
 <style>
-  :root { --bg: #10151c; --karta: #1a222d; --rub: #2a3544; --tekst: #eaf0f6;
-          --tih: #9aa9ba; --zelena: #4ade80; --zuta: #fbbf24;
-          --plava: #60a5fa; --crvena: #f87171; }
+  :root { --bg: #0e1219; --vrh: #2b2118; --karta: #19212d; --rub: #2b3748;
+          --tekst: #f1f5f9; --tih: #9fb0c3; --zelena: #4ade80;
+          --zuta: #fbbf24; --crvena: #f87171; --naglasak: #fb923c; }
+  [data-mjesto="1"] { --bg: #170d0d; --vrh: #5a2419; --karta: #2a1917;
+          --rub: #4a2c27; --tih: #cfaea4; --naglasak: #ff8a5c; }
+  [data-mjesto="2"] { --bg: #0a0716; --vrh: #2d1763; --karta: #1a1330;
+          --rub: #35285c; --tih: #b3a6d9; --naglasak: #a78bfa; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--tekst);
-         font: 16px/1.35 system-ui, sans-serif;
+  body { margin: 0; color: var(--tekst); background: var(--bg);
+         font: 16px/1.35 ui-rounded, system-ui, sans-serif;
          font-variant-numeric: tabular-nums; }
-  .okvir { max-width: 1100px; margin: 0 auto; padding: 0 14px 200px; }
+  .okvir { max-width: 1100px; margin: 0 auto; padding: 0 14px 210px; }
   .red { display: flex; justify-content: space-between; gap: 10px; }
   .tih { font-size: 13px; color: var(--tih); }
-  header { position: sticky; top: 0; z-index: 1; background: var(--bg);
-           padding: 10px 0; }
-  #novac { text-align: center; font-size: 34px; font-weight: 700;
-           margin-top: 4px; line-height: 1.15; }
-  #zarada { text-align: center; color: var(--zelena); margin-bottom: 6px; }
-  .crta { height: 5px; border-radius: 3px; background: var(--rub);
-          overflow: hidden; margin-top: 6px; }
-  .crta div { height: 100%; width: 0; background: var(--plava); }
-  #traka { height: 9px; }
-  #traka div { background: var(--zuta); }
+  header { position: sticky; top: 0; z-index: 1; padding: 10px 14px 12px;
+           margin: 0 -14px; border-radius: 0 0 20px 20px;
+           background: linear-gradient(var(--vrh), var(--bg)); }
+  #novac { text-align: center; font-size: 38px; font-weight: 800;
+           line-height: 1.15; margin-top: 4px; letter-spacing: -.5px; }
+  #zarada { text-align: center; color: var(--zelena); font-weight: 600;
+            margin-bottom: 6px; }
+  .crta { height: 6px; border-radius: 3px; background: rgba(0,0,0,.4);
+          overflow: hidden; margin-top: 7px; }
+  .crta div { height: 100%; width: 0; border-radius: 3px;
+              background: var(--naglasak); transition: width .25s; }
+  #traka { height: 10px; border-radius: 5px; }
+  #traka div { background: linear-gradient(90deg, #f59e0b, #fde047); }
   .manjak #traka div { background: var(--crvena); }
-  .manjak #struja { color: var(--crvena); font-weight: 600; }
+  .manjak #struja { color: var(--crvena); font-weight: 700; }
 
-  #scena { display: block; width: 100%; max-width: 640px; margin: 4px auto 14px;
-           border-radius: 14px; border: 1px solid var(--rub); }
-  .t { fill: #54718f; } .t2 { fill: #2b3d51; }
-  .l { fill: var(--zelena); animation: zmigaj 1.6s infinite steps(1); }
-  .manjak .l { fill: var(--crvena); animation-duration: 4s; }
-  @keyframes zmigaj { 0%, 55% { opacity: 1; } 56%, 100% { opacity: .2; } }
-  @media (prefers-reduced-motion: reduce) { .l { animation: none; } }
+  #scena { display: block; width: 100%; max-width: 760px; cursor: pointer;
+           aspect-ratio: 360 / 246; margin: 10px auto 16px;
+           border-radius: 20px; border: 1px solid var(--rub);
+           touch-action: manipulation; }
 
   button { font: inherit; color: inherit; border: 0; cursor: pointer;
            touch-action: manipulation; user-select: none;
-           -webkit-user-select: none; }
-  button:active { filter: brightness(1.25); }
-  button:focus-visible { outline: 2px solid var(--plava); outline-offset: 2px; }
-  h2 { font-size: 17px; margin: 0 0 10px; }
+           -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  button:focus-visible { outline: 3px solid var(--naglasak); outline-offset: 2px; }
+  h2 { font-size: 19px; margin: 0 0 10px; }
   .karta { display: flex; align-items: center; gap: 12px; width: 100%;
-           text-align: left; background: var(--karta); border-radius: 14px;
-           border: 1px solid var(--rub); padding: 11px; margin-bottom: 8px; }
-  .ikona { flex: none; width: 42px; height: 42px; border-radius: 10px;
-           background: var(--bg); display: flex; align-items: center;
-           justify-content: center; font-size: 22px; }
+           text-align: left; background: var(--karta); border-radius: 16px;
+           border: 1px solid var(--rub); padding: 11px; margin-bottom: 9px;
+           transition: border-color .2s; }
+  .karta.moze { border-color: rgba(74, 222, 128, .55); }
+  .ikona { flex: none; width: 46px; height: 46px; border-radius: 13px;
+           display: flex; align-items: center; justify-content: center;
+           font-size: 24px;
+           background: linear-gradient(145deg, hsl(var(--h, 215) 55% 45%), hsl(var(--h, 215) 55% 24%)); }
   .sredina { flex: 1; min-width: 0; }
-  .ime { font-weight: 600; }
-  .kom { color: var(--plava); font-weight: 600; }
-  .cijena { flex: none; font-size: 14px; padding: 7px 10px;
-            border-radius: 9px; background: var(--rub); color: var(--tih); }
-  .moze .cijena { background: var(--zelena); color: #06240f; font-weight: 700; }
-  .radi .cijena { background: none; color: var(--zelena); font-weight: 600; }
-  .skriveno { opacity: .6; }
-  #kolicine { display: flex; gap: 4px; background: var(--karta); padding: 4px;
-              border-radius: 10px; }
-  #kolicine button { background: none; border-radius: 7px; padding: 6px 14px;
+  .ime { font-weight: 650; }
+  .kom { color: var(--naglasak); font-weight: 800; }
+  .cijena { flex: none; font-size: 14px; padding: 8px 11px;
+            border-radius: 11px; background: var(--rub); color: var(--tih); }
+  .moze .cijena { color: #052e14; font-weight: 800;
+                  background: linear-gradient(#86efac, #34d06d);
+                  box-shadow: 0 3px 0 #15803d; }
+  .radi .cijena { background: none; color: var(--zelena); font-weight: 700; }
+  .skriveno { opacity: .65; }
+  #kolicine { display: flex; gap: 3px; background: var(--karta); padding: 4px;
+              border-radius: 12px; }
+  #kolicine button { background: none; border-radius: 9px; padding: 6px 14px;
                      font-size: 14px; color: var(--tih); }
-  #kolicine [aria-pressed=true] { background: var(--plava); color: #06182f;
-                                  font-weight: 700; }
+  #kolicine [aria-pressed=true] { background: var(--naglasak); color: #1a0f05;
+                                  font-weight: 800; }
   #brisi { background: none; color: var(--tih); font-size: 13px;
            padding: 12px 0; text-decoration: underline; }
 
   #dno { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2;
          background: var(--bg); border-top: 1px solid var(--rub);
-         padding: 8px 14px calc(6px + env(safe-area-inset-bottom)); }
-  #dno > * { max-width: 600px; margin-left: auto; margin-right: auto; }
+         border-radius: 20px 20px 0 0;
+         padding: 9px 14px calc(6px + env(safe-area-inset-bottom)); }
+  .uzak { max-width: 600px; margin-left: auto; margin-right: auto; }
   #poruka { text-align: center; font-size: 13px; color: var(--zuta);
             min-height: 18px; margin-bottom: 7px; }
-  #klik { display: block; width: 100%; padding: 16px; border-radius: 14px;
-          font-size: 19px; font-weight: 700; background: var(--zelena);
-          color: #06240f; }
-  #tabovi { display: flex; margin-top: 5px; }
-  #tabovi button { flex: 1; background: none; padding: 6px 0; font-size: 12px;
+  #klik { display: block; width: 100%; padding: 16px; border-radius: 17px;
+          font-size: 20px; font-weight: 800; color: #052e14;
+          background: linear-gradient(#86efac, #34d06d);
+          box-shadow: 0 5px 0 #15803d; margin-bottom: 11px; }
+  #klik:active { transform: translateY(4px); box-shadow: 0 1px 0 #15803d; }
+  .skok { position: absolute; top: 24px; font-weight: 800; font-size: 19px;
+          color: #bbf7d0; pointer-events: none;
+          text-shadow: 0 2px 5px #000; animation: skok .9s ease-out forwards; }
+  @keyframes skok { to { transform: translateY(-95px) scale(1.2); opacity: 0; } }
+  #tabovi { display: flex; }
+  #tabovi button { flex: 1; background: none; padding: 5px 0; font-size: 12px;
                    color: var(--tih); position: relative; }
-  #tabovi span { display: block; font-size: 20px; }
-  #tabovi [aria-pressed=true] { color: var(--plava); font-weight: 700; }
-  #tabovi .tocka::after { content: ""; position: absolute; top: 6px;
-    left: calc(50% + 14px); width: 8px; height: 8px; border-radius: 50%;
+  #tabovi span { display: block; font-size: 21px; filter: grayscale(.8); }
+  #tabovi [aria-pressed=true] { color: var(--naglasak); font-weight: 800; }
+  #tabovi [aria-pressed=true] span { filter: none; }
+  #tabovi .tocka::after { content: ""; position: absolute; top: 4px;
+    left: calc(50% + 14px); width: 9px; height: 9px; border-radius: 50%;
     background: var(--zelena); }
 
   @media (max-width: 899px) {
@@ -95,7 +111,7 @@
   }
 </style>
 </head>
-<body data-tab="oprema">
+<body data-tab="oprema" data-mjesto="0">
 <div class="okvir">
   <header>
     <div class="red tih"><span id="mjesto"></span><span id="investitori"></span></div>
@@ -104,7 +120,7 @@
     <div class="red tih"><span>⚡ Struja</span><span id="struja"></span></div>
     <div id="traka" class="crta"><div></div></div>
   </header>
-  <svg id="scena" viewBox="0 0 320 112" aria-hidden="true"></svg>
+  <canvas id="scena" aria-hidden="true"></canvas>
   <main>
     <section id="s-oprema">
       <div class="red" style="align-items:center;margin-bottom:10px">
@@ -117,9 +133,9 @@
   </main>
 </div>
 <div id="dno">
-  <div id="poruka"></div>
-  <button id="klik"></button>
-  <nav id="tabovi">
+  <div id="poruka" class="uzak"></div>
+  <button id="klik" class="uzak"></button>
+  <nav id="tabovi" class="uzak">
     <button data-t="oprema"><span>🖥️</span>Oprema</button>
     <button data-t="radnici"><span>👷</span>Radnici</button>
     <button data-t="firma"><span>🏢</span>Firma</button>
@@ -127,6 +143,7 @@
 </div>
 
 <script>
+// ===================== PODACI =====================
 const KLJUC = "podrum", RAST = 1.15, PRAG = 25, MAX_ODSUTNOST = 8 * 3600;
 const KOLICINE = [1, 10, "max"];
 const KLIKOVA_STUDENTA = 2;      // po sekundi
@@ -143,52 +160,23 @@ const LOKACIJE = [
     ikone: ["💻", "🖥️", "🗄️", "🏠", "🏢", "🏭", "🌊", "🌙"],
     oprema: ["Stari laptop", "Gaming PC", "Rack u podrumu",
       "Susjedova garaža", "Server sala", "Podatkovni centar",
-      "Podmorski kabel", "Server na Mjesecu"],
-    pozadina: `<rect width="320" height="112" fill="#252d38"/>
-      <path d="M0 22H320M0 44H320M0 66H320M0 88H320M40 0V22M120 0V22M200 0V22
-        M280 0V22M80 22V44M160 22V44M240 22V44M40 44V66M120 44V66M200 44V66
-        M280 44V66M80 66V88M160 66V88M240 66V88" stroke="#1d242d" fill="none"/>
-      <path d="M160 0V10" stroke="#8a97a6"/><circle cx="160" cy="14" r="4" fill="#fde68a"/>
-      <rect y="102" width="320" height="10" fill="#151a21"/>` },
+      "Podmorski kabel", "Server na Mjesecu"] },
   { ime: "Mars", uvjet: 1e10, zarada: 5, struja: 2,
     ikone: ["🚙", "🛖", "🗄️", "🌋", "🧊", "🏭", "📡", "🛰️"],
     oprema: ["Rover s WiFi-jem", "Kupola s PC-ima", "Crveni rack",
       "Garaža u krateru", "Ledena sala", "Vulkanski centar",
-      "Kabel do Zemlje", "Server na Fobosu"],
-    pozadina: `<rect width="320" height="112" fill="#3b1a16"/>
-      <g fill="#f5d0b5"><circle cx="30" cy="14" r="1"/><circle cx="96" cy="24" r="1"/>
-      <circle cx="150" cy="9" r="1"/><circle cx="214" cy="20" r="1"/></g>
-      <circle cx="284" cy="18" r="7" fill="#7cb4e8"/>
-      <path d="M0 80L60 52L120 82L190 46L260 80L320 58V112H0Z" fill="#6b2c1f"/>
-      <rect y="102" width="320" height="10" fill="#8f3f2a"/>` },
+      "Kabel do Zemlje", "Server na Fobosu"] },
   { ime: "Crna rupa", uvjet: 1e13, zarada: 25, struja: 4,
     ikone: ["💻", "🪐", "🛰️", "⏳", "🔥", "⭐", "🌀", "🔆"],
     oprema: ["Svemirski laptop", "Gravitacijski PC", "Rack u orbiti",
       "Vremenska garaža", "Plazma sala", "Zvjezdani centar",
-      "Crvotočina", "Dysonova sfera"],
-    pozadina: `<rect width="320" height="112" fill="#0d0919"/>
-      <ellipse cx="160" cy="42" rx="92" ry="17" fill="none" stroke="#f59e0b" stroke-width="5"/>
-      <circle cx="160" cy="42" r="25" fill="#000" stroke="#fcd34d" stroke-width="2"/>
-      <g fill="#fff"><circle cx="24" cy="18" r="1"/><circle cx="60" cy="70" r="1"/>
-      <circle cx="262" cy="14" r="1"/><circle cx="300" cy="62" r="1"/></g>
-      <rect y="102" width="320" height="10" fill="#241a3d"/>` },
+      "Crvotočina", "Dysonova sfera"] },
 ];
 const IZVORI = ["Produžni kabel", "Jači osigurač", "Agregat",
   "Solarni paneli", "Vjetrenjače", "Hidroelektrana", "Nuklearka", "Fuzija"];
 
-// izgled jednog komada u sceni (32x16) i položaji lampica
-const CRTEZI = [
-  [`<rect class="t" x="7" y="1" width="18" height="10" rx="1"/><rect class="t2" x="9" y="3" width="14" height="6"/><rect class="t" x="3" y="12" width="26" height="3" rx="1"/>`, [[16, 6]]],
-  [`<rect class="t" x="3" y="1" width="9" height="14" rx="1"/><rect class="t" x="14" y="2" width="15" height="10" rx="1"/><rect class="t2" x="16" y="4" width="11" height="6"/><rect class="t" x="19" y="12" width="5" height="3"/>`, [[7, 5], [7, 10]]],
-  [`<rect class="t" x="3" y="1" width="26" height="14" rx="1"/><rect class="t2" x="5" y="3" width="22" height="4"/><rect class="t2" x="5" y="9" width="22" height="4"/>`, [[8, 5], [12, 5], [8, 11], [12, 11]]],
-  [`<path class="t" d="M2 7L16 0L30 7Z"/><rect class="t" x="4" y="7" width="24" height="8"/><rect class="t2" x="8" y="9" width="16" height="6"/>`, [[12, 12], [16, 12], [20, 12]]],
-  [`<rect class="t" x="2" y="1" width="8" height="14"/><rect class="t" x="12" y="1" width="8" height="14"/><rect class="t" x="22" y="1" width="8" height="14"/>`, [[6, 4], [16, 8], [26, 4], [6, 11], [26, 11]]],
-  [`<rect class="t" x="2" y="4" width="28" height="11"/><rect class="t2" x="6" y="0" width="5" height="4"/><rect class="t2" x="21" y="0" width="5" height="4"/>`, [[7, 8], [13, 8], [19, 8], [25, 8], [10, 12], [22, 12]]],
-  [`<rect class="t2" x="1" y="3" width="30" height="10" rx="5"/><path d="M4 8Q10 2 16 8T28 8" fill="none" stroke="#54718f" stroke-width="2"/>`, [[6, 8], [16, 8], [26, 8]]],
-  [`<path class="t" d="M3 15A13 13 0 0 1 29 15Z"/><path d="M16 3V0" stroke="#54718f"/>`, [[16, 6], [10, 11], [16, 11], [22, 11]]],
-];
-
 const el = id => document.getElementById(id);
+const miran = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const novaFirma = () =>
   ({ novac: 0, zarada: 0, struja: 0, broj: OPREMA.map(() => 0) });
 const novaIgra = () => ({
@@ -210,7 +198,7 @@ function oblik(n) {
 }
 const kratko = n => oblik(n).replace(/,0+(?= |$)/, "");   // 300,0 -> 300
 
-// --- računica ---
+// ===================== RAČUNICA =====================
 const mjesto = () => LOKACIJE[s.lokacija];
 const trosi = i => OPREMA[i][2] * mjesto().struja;
 const potrosnja = () => s.broj.reduce((z, n, i) => z + n * trosi(i), 0);
@@ -237,7 +225,7 @@ function koliko(i) {
   return n;
 }
 
-// --- akcije ---
+// ===================== AKCIJE =====================
 function dodaj(iznos) { s.novac += iznos; s.zarada += iznos; }
 
 function plati(iznos) {
@@ -321,15 +309,15 @@ function radniciRade() {       // jednom u sekundi
   if (s.nabavljac && s.nabavaRadi && ucinak() === 1) {
     let naj = 0;
     OPREMA.forEach((_, i) => { if (cijena(i, 1) < cijena(naj, 1)) naj = i; });
-    const c = cijena(naj, 1);
-    if (moze(c)) {
-      s.novac = Math.max(0, s.novac - c);
+    const iznos = cijena(naj, 1);
+    if (moze(iznos)) {
+      s.novac = Math.max(0, s.novac - iznos);
       s.broj[naj]++;
     }
   }
 }
 
-// --- vrijeme i spremanje ---
+// ===================== VRIJEME I SPREMANJE =====================
 function korak() {
   const sada = Date.now();
   const dt = Math.max(0, (sada - s.vrijeme) / 1000);
@@ -361,7 +349,7 @@ function ucitaj() {
   } catch { poruka = "Spremljenu igru nije moguće učitati."; }
 }
 
-// --- prikaz ---
+// ===================== SUČELJE =====================
 function napravi(oznaka, klasa, roditelj) {
   const e = document.createElement(oznaka);
   e.className = klasa;
@@ -369,9 +357,10 @@ function napravi(oznaka, klasa, roditelj) {
   return e;
 }
 
-function karta(sekcija, naDodir) {
+function karta(sekcija, boja, naDodir) {
   const g = napravi("button", "karta", el(sekcija));
   const ikona = napravi("span", "ikona", g);
+  ikona.style.setProperty("--h", boja);
   const sredina = napravi("div", "sredina", g);
   const naslov = napravi("div", "", sredina);
   const ime = napravi("span", "ime", naslov);
@@ -380,8 +369,11 @@ function karta(sekcija, naDodir) {
   const crta = napravi("div", "crta", sredina);
   const puno = napravi("div", "", crta);
   const cij = napravi("span", "cijena", g);
-  g.onclick = () => { naDodir(); prikazi(); };
-  // d: ikona, ime, kom, opis, cijena, stanje (CSS klasa), posto
+  g.onclick = () => {
+    naDodir();
+    prikazi();
+    if (!miran) g.animate([{ transform: "scale(.96)" }, { transform: "scale(1)" }], 160);
+  };
   return d => {
     g.style.display = d ? "" : "none";
     if (!d) return;
@@ -397,21 +389,25 @@ function karta(sekcija, naDodir) {
   };
 }
 
-const karteOpreme = OPREMA.map((_, i) => karta("s-oprema", () => {
-  if (otkriveno(i)) kupi(i);
-  else poruka = `Otkrit ćeš ovo kad zaradiš ${kratko(OPREMA[i][0] * 0.3)} €.`;
-}));
-const kStruja = karta("s-oprema", kupiStruju);
-const kStudent = karta("s-radnici", zaposliStudenta);
-const kElektricar = karta("s-radnici", zaposliElektricara);
-const kNabavljac = karta("s-radnici", nabavljacKlik);
-const kProdaj = karta("s-firma", prodaj);
-const kSeli = karta("s-firma", seli);
+const otkriveno = i => s.broj[i] > 0 || s.zarada >= OPREMA[i][0] * 0.3;
+const stanje = iznos => moze(iznos) ? "moze" : "";
 
-const brisi = napravi("button", "", el("s-firma"));
-brisi.id = "brisi";
-brisi.textContent = "Izbriši igru i kreni od nule";
-brisi.onclick = () => {
+const karteOpreme = OPREMA.map((_, i) =>
+  karta("s-oprema", (205 + i * 37) % 360, () => {
+    if (otkriveno(i)) kupi(i);
+    else poruka = `Otkrit ćeš ovo kad zaradiš ${kratko(OPREMA[i][0] * 0.3)} €.`;
+  }));
+const kStruja = karta("s-oprema", 45, kupiStruju);
+const kStudent = karta("s-radnici", 210, zaposliStudenta);
+const kElektricar = karta("s-radnici", 35, zaposliElektricara);
+const kNabavljac = karta("s-radnici", 150, nabavljacKlik);
+const kProdaj = karta("s-firma", 130, prodaj);
+const kSeli = karta("s-firma", 265, seli);
+
+const gumbBrisi = napravi("button", "", el("s-firma"));
+gumbBrisi.id = "brisi";
+gumbBrisi.textContent = "Izbriši igru i kreni od nule";
+gumbBrisi.onclick = () => {
   if (!confirm("Stvarno obrisati cijelu igru?")) return;
   s = novaIgra();
   poruka = "Krećeš od nule.";
@@ -425,21 +421,18 @@ const gumbiKolicine = KOLICINE.map((k, i) => {
   g.onclick = () => { kolicina = i; prikazi(); };
   return g;
 });
-const tabovi = [...document.querySelectorAll("#tabovi button")];
-tabovi.forEach(g => {
+const gumbiTabova = [...document.querySelectorAll("#tabovi button")];
+gumbiTabova.forEach(g => {
   g.onclick = () => {
     document.body.dataset.tab = g.dataset.t;
-    scrollTo(0, 0);
     prikazi();
   };
 });
 
-const otkriveno = i => s.broj[i] > 0 || s.zarada >= OPREMA[i][0] * 0.3;
-const stanje = iznos => moze(iznos) ? "moze" : "";
-
 function prikazi() {
   const u = ucinak(), m = mjesto();
   document.body.classList.toggle("manjak", u < 1);
+  document.body.dataset.mjesto = s.lokacija;
   el("mjesto").textContent = "📍 " + m.ime;
   el("investitori").textContent =
     `🤝 Investitori: ${s.investitori} (+${s.investitori * 10}%)`;
@@ -463,13 +456,13 @@ function prikazi() {
       });
       return;
     }
-    const n = koliko(i), c = cijena(i, n);
+    const n = koliko(i), iznos = cijena(i, n);
     pisi({
-      ikona: m.ikone[i], ime: m.oprema[i], kom: s.broj[i], stanje: stanje(c),
+      ikona: m.ikone[i], ime: m.oprema[i], kom: s.broj[i], stanje: stanje(iznos),
       opis: s.broj[i]
         ? `${oblik(zaradaOpreme(i))} €/s, ${kratko(trosi(i))} kW/kom`
         : `Troši ${kratko(trosi(i))} kW`,
-      cijena: kratko(c) + " €" + (n > 1 ? ` (x${n})` : ""),
+      cijena: kratko(iznos) + " €" + (n > 1 ? ` (x${n})` : ""),
       posto: 100 * (s.broj[i] % PRAG) / PRAG,
     });
   });
@@ -514,38 +507,567 @@ function prikazi() {
     posto: 100 * s.zarada / novo.uvjet,
   } : null);
 
-  // zelena točka: na toj kartici ima nešto novo za kupiti
-  tabovi[1].classList.toggle("tocka", moze(cijenaStudenta())
+  // zelena točka: na toj kartici ima nešto novo
+  gumbiTabova[1].classList.toggle("tocka", moze(cijenaStudenta())
     || (!s.elektricar && moze(CIJENA_ELEKTRICARA))
     || (!s.nabavljac && moze(CIJENA_NABAVLJACA)));
-  tabovi[2].classList.toggle("tocka", Boolean(spremno));
-  tabovi.forEach(g => g.setAttribute("aria-pressed",
+  gumbiTabova[2].classList.toggle("tocka", Boolean(spremno));
+  gumbiTabova.forEach(g => g.setAttribute("aria-pressed",
     g.dataset.t === document.body.dataset.tab));
+}
+
+// ===================== GRAFIKA: OSNOVE =====================
+// Izometrija: x ide desno-dolje, y lijevo-dolje, z gore.
+const SW = 360, SH = 246, OX = 190, OY = 64, TX = 20, TY = 10, TZ = 19;
+const PODX = 8.2, PODY = 9.2;            // veličina poda
+const PRAGOVI = [1, 5, 15, 30];          // na koliko komada se pojavi novi model
+const BOJE = [   // metal, tamno, lampice, ekran, drvo
+  { metal: "#56789c", tamno: "#26344a", led: "#4ade80", ekran: "#38bdf8", drvo: "#9a6238" },
+  { metal: "#d8b9a4", tamno: "#5b2f27", led: "#fde047", ekran: "#fb923c", drvo: "#a8452f" },
+  { metal: "#7460c4", tamno: "#251a4d", led: "#22d3ee", ekran: "#f472b6", drvo: "#46389a" },
+];
+const platno = el("scena"), ctx = platno.getContext("2d");
+let c = ctx, T = 0, skala = 1, boje = BOJE[0], manjak = false;
+
+const P = (x, y, z) => [OX + (x - y) * TX, OY + (x + y) * TY - z * TZ];
+const sum = n => { const v = Math.sin(n * 127.1) * 43758.5; return v - Math.floor(v); };
+
+const nijanse = new Map();
+function nijansa(hex, f) {               // f > 1 svjetlije, f < 1 tamnije
+  const kljuc = hex + f;
+  if (!nijanse.has(kljuc)) {
+    const k = [1, 3, 5].map(i => {
+      const v = parseInt(hex.slice(i, i + 2), 16);
+      return Math.round(f > 1 ? v + (255 - v) * (f - 1) : v * f);
+    });
+    nijanse.set(kljuc, `rgb(${k})`);
+  }
+  return nijanse.get(kljuc);
+}
+
+function poli(tocke, boja) {
+  c.fillStyle = boja;
+  c.beginPath();
+  tocke.forEach(([a, b], i) => i ? c.lineTo(a, b) : c.moveTo(a, b));
+  c.closePath();
+  c.fill();
+}
+// ploha na ravnini y (gleda lijevo) i na ravnini x (gleda desno)
+const F = (x, y, z, w, h, boja) =>
+  poli([P(x, y, z + h), P(x + w, y, z + h), P(x + w, y, z), P(x, y, z)], boja);
+const G = (x, y, z, d, h, boja) =>
+  poli([P(x, y, z + h), P(x, y + d, z + h), P(x, y + d, z), P(x, y, z)], boja);
+const ravno = (x, y, z, w, d, boja) =>
+  poli([P(x, y, z), P(x + w, y, z), P(x + w, y + d, z), P(x, y + d, z)], boja);
+
+function B(x, y, z, w, d, h, boja) {     // kvadar
+  ravno(x, y, z + h, w, d, nijansa(boja, 1.25));
+  F(x, y + d, z, w, h, boja);
+  G(x + w, y, z, d, h, nijansa(boja, 0.62));
+}
+
+const sjajevi = new Map();
+function sjaj(x, y, r, boja, alfa) {     // mekano svjetlo
+  if (!sjajevi.has(boja)) {
+    const p = document.createElement("canvas");
+    p.width = p.height = 64;
+    const k = p.getContext("2d"), g = k.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, boja);
+    g.addColorStop(1, boja + "00");
+    k.fillStyle = g;
+    k.fillRect(0, 0, 64, 64);
+    sjajevi.set(boja, p);
+  }
+  c.save();
+  c.globalCompositeOperation = "lighter";
+  c.globalAlpha = alfa;
+  c.drawImage(sjajevi.get(boja), x - r, y - r, 2 * r, 2 * r);
+  c.restore();
+}
+
+function led(x, y, z, k, boja = boje.led) {
+  if (manjak) boja = "#f87171";
+  const brzina = manjak ? 0.5 : 1.3;
+  const upaljena = (T * brzina + sum(k)) % 1 < (manjak ? 0.35 : 0.68);
+  F(x, y, z, 0.08, 0.08, upaljena ? boja : "#0b1220");
+  if (upaljena) sjaj(...P(x + 0.04, y, z + 0.04), 4.5, boja, 0.6);
+}
+
+function ekran(x, y, z, w, h, k) {
+  F(x, y, z, w, h, "#0a1626");
+  if (manjak && sum(Math.floor(T * 5) + k) < 0.5) return;
+  for (let r = 0; r < 4; r++) {
+    const duljina = (w - 0.1) * (0.25 + 0.75 * sum(r + k * 7 + Math.floor(T * 1.5 + r * 0.3)));
+    F(x + 0.05, y, z + h - 0.1 - r * h * 0.22, duljina, 0.045, r % 2 ? boje.led : boje.ekran);
+  }
+  sjaj(...P(x + w / 2, y, z + h / 2), 15, boje.ekran, 0.35);
+}
+
+// ===================== GRAFIKA: MODELI =====================
+function stol(x, y) {
+  B(x + 0.05, y + 0.08, 0, 0.1, 0.1, 0.4, boje.drvo);
+  B(x + 0.05, y + 0.58, 0, 0.1, 0.1, 0.4, boje.drvo);
+  B(x + 1.45, y + 0.58, 0, 0.1, 0.1, 0.4, boje.drvo);
+  B(x, y, 0.4, 1.6, 0.72, 0.09, boje.drvo);
+}
+
+const MODELI = [
+  (x, y, k) => {                          // laptop
+    stol(x, y);
+    B(x + 0.4, y + 0.12, 0.54, 0.75, 0.05, 0.48, "#8b99a8");
+    ekran(x + 0.45, y + 0.17, 0.59, 0.65, 0.38, k);
+    B(x + 0.4, y + 0.19, 0.49, 0.75, 0.4, 0.05, "#a9b5c1");
+    ravno(x + 0.47, y + 0.24, 0.541, 0.6, 0.2, "#3b4654");
+    B(x + 1.3, y + 0.35, 0.49, 0.12, 0.12, 0.14, "#e05252");
+  },
+  (x, y, k) => {                          // gaming PC
+    stol(x, y);
+    B(x + 0.5, y + 0.14, 0.49, 0.2, 0.15, 0.12, "#333c49");
+    B(x + 0.12, y + 0.14, 0.6, 0.95, 0.07, 0.6, "#1b222d");
+    ekran(x + 0.17, y + 0.21, 0.65, 0.85, 0.5, k);
+    B(x + 0.25, y + 0.45, 0.49, 0.6, 0.18, 0.04, "#333c49");
+    B(x + 1.22, y + 0.1, 0.49, 0.28, 0.52, 0.65, "#1b222d");
+    for (let r = 0; r < 3; r++) {
+      F(x + 1.27, y + 0.62, 0.58 + r * 0.18, 0.18, 0.1,
+        manjak ? "#7f1d1d" : `hsl(${(T * 90 + r * 60 + k * 40) % 360} 95% 62%)`);
+    }
+  },
+  (x, y, k) => {                          // rack
+    for (let a = 0; a < 2; a++) {
+      const px = x + a * 0.82;
+      B(px, y, 0, 0.74, 0.68, 1.5, boje.tamno);
+      for (let r = 0; r < 5; r++) {
+        F(px + 0.06, y + 0.68, 0.1 + r * 0.275, 0.62, 0.21, boje.metal);
+        led(px + 0.12, y + 0.68, 0.16 + r * 0.275, k * 31 + a * 9 + r);
+        led(px + 0.26, y + 0.68, 0.16 + r * 0.275, k * 37 + a * 5 + r, boje.ekran);
+        F(px + 0.42, y + 0.68, 0.18 + r * 0.275, 0.2, 0.05, boje.tamno);
+      }
+    }
+  },
+  (x, y, k) => {                          // garaža
+    const zid = s.lokacija === 0 ? "#d9c7a3" : boje.metal;
+    const krov = s.lokacija === 2 ? "#4c3a9e" : "#b9472f";
+    const y2 = y + 0.76;
+    B(x, y, 0, 1.6, 0.72, 0.75, zid);
+    poli([P(x, y, 0.75), P(x + 0.8, y, 1.3), P(x + 0.8, y2, 1.3), P(x, y2, 0.75)],
+      nijansa(krov, 1.2));
+    poli([P(x + 1.6, y, 0.75), P(x + 0.8, y, 1.3), P(x + 0.8, y2, 1.3), P(x + 1.6, y2, 0.75)],
+      nijansa(krov, 0.8));
+    poli([P(x, y2, 0.75), P(x + 0.8, y2, 1.3), P(x + 1.6, y2, 0.75)], nijansa(zid, 0.92));
+    F(x + 0.25, y + 0.725, 0, 1.1, 0.6, "#111927");
+    for (let r = 0; r < 4; r++) led(x + 0.4 + r * 0.22, y + 0.73, 0.2, k * 41 + r);
+    for (let r = 0; r < 4; r++) led(x + 0.4 + r * 0.22, y + 0.73, 0.38, k * 43 + r, boje.ekran);
+    F(x + 0.25, y + 0.735, 0.5, 1.1, 0.12, "#8c98a6");
+  },
+  (x, y, k) => {                          // server sala
+    for (let a = 0; a < 3; a++) {
+      const px = x + a * 0.55;
+      B(px, y, 0, 0.5, 0.7, 1.85, "#171e2b");
+      F(px + 0.05, y + 0.7, 0.08, 0.4, 1.68, nijansa(boje.tamno, 1.1));
+      for (let r = 0; r < 8; r++) {
+        led(px + 0.1, y + 0.7, 0.16 + r * 0.2, k * 53 + a * 11 + r, boje.ekran);
+        if (r % 2) led(px + 0.28, y + 0.7, 0.16 + r * 0.2, k * 59 + a * 13 + r);
+      }
+      F(px + 0.05, y + 0.701, 1.77, 0.4, 0.04, manjak ? "#f87171" : boje.ekran);
+    }
+  },
+  (x, y, k) => {                          // podatkovni centar
+    B(x, y, 0, 1.65, 0.72, 1.35, boje.metal);
+    F(x, y + 0.721, 1.18, 1.65, 0.08, boje.ekran);
+    for (let r = 0; r < 3; r++) {
+      for (let a = 0; a < 6; a++) {
+        const gori = sum(k * 17 + r * 6 + a + Math.floor(T * 0.4 + sum(a + r))) > (manjak ? 0.75 : 0.3);
+        F(x + 0.1 + a * 0.25, y + 0.722, 0.2 + r * 0.32, 0.17, 0.2,
+          gori ? "#fde68a" : boje.tamno);
+      }
+    }
+    for (let a = 0; a < 2; a++) {
+      B(x + 0.15 + a * 0.75, y + 0.12, 1.35, 0.55, 0.45, 0.16, "#8e9bab");
+      const [vx, vy] = P(x + 0.42 + a * 0.75, y + 0.34, 1.52), kut = manjak ? T : T * 6;
+      c.strokeStyle = "#1f2937";
+      c.lineWidth = 1.2;
+      c.beginPath();
+      for (const f of [0, Math.PI / 2]) {
+        const dx = Math.cos(kut + f) * 5, dy = Math.sin(kut + f) * 2.5;
+        c.moveTo(vx - dx, vy - dy);
+        c.lineTo(vx + dx, vy + dy);
+      }
+      c.stroke();
+    }
+  },
+  (x, y, k) => {                          // kabel u spremniku
+    B(x, y, 0, 1.65, 0.72, 0.16, boje.tamno);
+    const voda = ["#1d6fb8", "#c2552f", "#6d28d9"][s.lokacija];
+    c.globalAlpha = 0.82;
+    B(x + 0.04, y + 0.04, 0.16, 1.57, 0.64, 0.75, voda);
+    c.globalAlpha = 1;
+    const tocka = u => P(x + 0.12 + u * 1.4, y + 0.69, 0.5 + Math.sin(u * 9 + T) * 0.15);
+    c.strokeStyle = "#0b1220";
+    c.lineWidth = 3;
+    c.beginPath();
+    for (let u = 0; u <= 1.001; u += 0.05) c.lineTo(...tocka(u));
+    c.stroke();
+    if (manjak) return;
+    for (let r = 0; r < 3; r++) {
+      const t = tocka((T * 0.5 + r / 3 + sum(k)) % 1);
+      sjaj(...t, 8, boje.led, 0.9);
+      sjaj(...t, 3, "#ffffff", 0.9);
+    }
+    for (let r = 0; r < 4; r++) {
+      const u = (T * 0.35 + sum(k + r)) % 1;
+      F(x + 0.2 + sum(r + k * 3) * 1.2, y + 0.69, 0.2 + u * 0.6, 0.05, 0.05, "#cfeafe");
+    }
+  },
+  (x, y, k) => {                          // mjesec
+    B(x + 0.35, y + 0.06, 0, 0.9, 0.6, 0.22, boje.tamno);
+    B(x + 0.55, y + 0.16, 0.22, 0.5, 0.4, 0.14, boje.metal);
+    const [mx, my0] = P(x + 0.8, y + 0.36, 1.25);
+    const my = my0 + Math.sin(T * 1.6 + k) * 2;
+    sjaj(mx, my, 26, manjak ? "#f87171" : boje.ekran, 0.5);
+    const g = c.createRadialGradient(mx - 4, my - 5, 1, mx, my, 12);
+    g.addColorStop(0, "#ffffff");
+    g.addColorStop(0.55, ["#cbd5e1", "#d39a7d", "#fbbf24"][s.lokacija]);
+    g.addColorStop(1, ["#64748b", "#7c3f2c", "#c2410c"][s.lokacija]);
+    c.fillStyle = g;
+    c.beginPath();
+    c.arc(mx, my, 11, 0, 7);
+    c.fill();
+    c.fillStyle = "rgba(30,41,59,.28)";
+    for (const [a, b, r] of [[-3, 3, 2.4], [4, -3, 1.8], [3, 5, 1.5], [-5, -3, 1.4]]) {
+      c.beginPath();
+      c.arc(mx + a, my + b, r, 0, 7);
+      c.fill();
+    }
+    const kut = T * 1.8 + k;
+    c.strokeStyle = boje.led;
+    c.globalAlpha = 0.45;
+    c.lineWidth = 0.7;
+    c.beginPath();
+    c.ellipse(mx, my, 17, 5, -0.3, 0, 7);
+    c.stroke();
+    c.globalAlpha = 1;
+    const ex = Math.cos(kut) * 17, ey = Math.sin(kut) * 5;
+    sjaj(mx + ex * 0.955 + ey * 0.296, my + ey * 0.955 - ex * 0.296, 5, boje.led, 1);
+  },
+];
+
+function osoba(x, y, majica, kapa, hod, skok, teret) {
+  ravno(x - 0.08, y - 0.04, 0, 0.5, 0.34, "rgba(0,0,0,.3)");
+  const n = Math.sin(hod) * 0.09;
+  B(x, y + 0.04 + n, skok, 0.14, 0.16, 0.32, "#2b3a57");
+  B(x + 0.19, y + 0.04 - n, skok, 0.14, 0.16, 0.32, "#2b3a57");
+  B(x - 0.03, y, 0.32 + skok, 0.4, 0.24, 0.4, majica);
+  if (teret) B(x - 0.03, y + 0.25, 0.4 + skok, 0.4, 0.24, 0.3, "#c08a4e");
+  B(x + 0.04, y + 0.01, 0.72 + skok, 0.26, 0.23, 0.25, "#f2c6a0");
+  B(x + 0.02, y - 0.01, 0.93 + skok, 0.3, 0.27, 0.1, kapa);
+}
+
+function nacrtajRadnike() {
+  const setac = faza => {                 // hoda amo-tamo po prednjem dijelu
+    const u = (T * 0.07 + faza) % 1;
+    return 0.4 + 7 * (u < 0.5 ? u * 2 : 2 - u * 2);
+  };
+  const hodaci = [];
+  if (s.elektricar) hodaci.push([setac(0.1), "#f59e0b", "#fde047", false]);
+  if (s.nabavljac) {
+    hodaci.push(s.nabavaRadi ? [setac(0.6), "#22c55e", "#166534", true]
+      : [7.3, "#22c55e", "#166534", false]);
+  }
+  hodaci.sort((a, b) => a[0] - b[0]).forEach(([x, majica, kapa, teret]) =>
+    osoba(x, 8.15, majica, kapa, T * 9, 0, teret));
+  for (let i = 0; i < Math.min(s.studenti, 8); i++) {
+    osoba(0.4 + i * 0.95, 8.75, ["#3b82f6", "#ec4899", "#a855f7", "#14b8a6"][i % 4],
+      "#4a2f20", 0, Math.abs(Math.sin(T * 6 + i * 1.3)) * 0.16, false);
+  }
+}
+
+// ===================== GRAFIKA: OKOLIŠ =====================
+const pozadina = document.createElement("canvas");
+let kljucPozadine = "";
+
+function preljev(...stanice) {
+  const g = c.createLinearGradient(0, 0, 0, SH);
+  stanice.forEach((b, i) => g.addColorStop(i / (stanice.length - 1), b));
+  c.fillStyle = g;
+  c.fillRect(0, 0, SW, SH);
+}
+
+function slikajPozadinu() {              // crta se samo kad se promijeni mjesto
+  pozadina.width = platno.width;
+  pozadina.height = platno.height;
+  c = pozadina.getContext("2d");
+  c.setTransform(skala, 0, 0, skala, 0, 0);
+  let pod, rub;
+
+  if (s.lokacija === 0) {
+    preljev("#3d2a1e", "#21160f", "#130c08");
+    for (let i = 0; i < 90; i++) {       // kamenje u zemlji
+      c.fillStyle = sum(i) > 0.5 ? "rgba(150,115,85,.22)" : "rgba(0,0,0,.22)";
+      c.beginPath();
+      c.ellipse(sum(i + 100) * SW, sum(i + 200) * SH, 2 + sum(i + 300) * 6,
+        1.5 + sum(i + 400) * 3, sum(i + 500) * 3, 0, 7);
+      c.fill();
+    }
+    pod = "#4b5563";
+    rub = "#2c333d";
+    const visina = 2.88;
+    F(0, 0, 0, PODX, visina, "#33231d");
+    G(0, 0, 0, PODY, visina, "#241813");
+    for (let r = 0; r < 12; r++) {       // opeke
+      const z = r * 0.24 + 0.02;
+      for (let a = -0.3 * (r % 2); a < PODY; a += 0.6) {
+        const od = Math.max(0, a), v = 0.85 + sum(r * 50 + a * 10) * 0.3;
+        const doX = Math.min(PODX, a + 0.56), doY = Math.min(PODY, a + 0.56);
+        if (doX > od) F(od, 0, z, doX - od, 0.2, nijansa("#8d5440", v));
+        if (doY > od) G(0, od, z, doY - od, 0.2, nijansa("#643a2d", v));
+      }
+    }
+    poli([P(-0.25, -0.25, visina), P(PODX, -0.25, visina), P(PODX, 0, visina),
+      P(0, 0, visina), P(0, PODY, visina), P(-0.25, PODY, visina)], "#b98a6d");
+    F(6.3, 0, 1.95, 1.4, 0.75, "#d6d3cc");               // prozorčić
+    F(6.38, 0, 2.02, 1.24, 0.6, "#1e3a6d");
+    sjaj(...P(7.2, 0, 2.4), 9, "#e0ecff", 0.9);
+    F(6.97, 0, 2.02, 0.06, 0.6, "#d6d3cc");
+    G(0, 0.2, 2.42, 8.8, 0.13, "#94a3b8");               // cijev
+    G(0, 0.2, 2.42, 8.8, 0.04, "#475569");
+    G(0, 8.2, 1.0, 0.7, 0.85, "#9ca3af");                // razvodna kutija
+    G(0, 8.3, 1.1, 0.5, 0.65, "#4b5563");
+    G(0, 4.02, 1.25, 0.2, 0.9, "#f5e6c8");               // plakat
+    c.save();                                            // neonski natpis
+    c.transform(1, 0.5, 0, 1, ...P(0.7, 0, 2.2));
+    c.font = "800 13px system-ui, sans-serif";
+    c.shadowColor = "#ff5fa2";
+    c.shadowBlur = 9 * skala;
+    c.fillStyle = "#ffd3e6";
+    c.fillText("PODRUM d.o.o.", 0, 0);
+    c.fillText("PODRUM d.o.o.", 0, 0);
+    c.restore();
+  } else if (s.lokacija === 1) {
+    preljev("#2a1038", "#8f3a35", "#f09a5b", "#c25a34");
+    for (let i = 0; i < 40; i++) {
+      c.fillStyle = `rgba(255,235,215,${0.2 + sum(i) * 0.6})`;
+      c.fillRect(sum(i + 10) * SW, sum(i + 60) * 60, 1, 1);
+    }
+    sjaj(62, 46, 46, "#ffd9a0", 0.8);                    // sunce
+    c.fillStyle = "#fff3d6";
+    c.beginPath();
+    c.arc(62, 46, 9, 0, 7);
+    c.fill();
+    c.fillStyle = "#7cc4ff";                             // Zemlja
+    c.beginPath();
+    c.arc(318, 28, 4, 0, 7);
+    c.fill();
+    sjaj(318, 28, 12, "#7cc4ff", 0.6);
+    for (const [y, boja, pomak] of [[98, "#a8482f", 0], [122, "#7f3023", 40]]) {
+      const t = [[0, SH], [0, y]];
+      for (let x = 0; x <= SW; x += 20) t.push([x, y - sum(x + pomak) * 32]);
+      t.push([SW, SH]);
+      poli(t, boja);
+    }
+    pod = "#b75a3c";
+    rub = "#6b2a1c";
+  } else {
+    preljev("#04020c", "#120829", "#1d0d42");
+    sjaj(300, 60, 110, "#7c3aed", 0.35);
+    sjaj(40, 200, 120, "#db2777", 0.22);
+    for (let i = 0; i < 170; i++) {
+      c.fillStyle = `rgba(255,255,255,${0.2 + sum(i) * 0.8})`;
+      const v = sum(i + 900) > 0.9 ? 1.7 : 0.9;
+      c.fillRect(sum(i + 30) * SW, sum(i + 400) * SH, v, v);
+    }
+    pod = "#3b2f74";
+    rub = "#1b1240";
+  }
+
+  // pod s debljinom
+  F(0, PODY, -0.38, PODX, 0.38, rub);
+  G(PODX, 0, -0.38, PODY, 0.38, nijansa(rub, 0.65));
+  ravno(0, 0, 0, PODX, PODY, rub);
+  const sx = PODX / 8, sy = PODY / 9;
+  for (let x = 0; x < 8; x++) {
+    for (let y = 0; y < 9; y++) {
+      ravno(x * sx + 0.02, y * sy + 0.02, 0, sx - 0.04, sy - 0.04,
+        nijansa(pod, 0.86 + sum(x * 9 + y) * 0.2));
+    }
+  }
+  if (s.lokacija === 2) {                                // svijetli rub platforme
+    c.strokeStyle = "#22d3ee";
+    c.lineWidth = 1.5;
+    c.shadowColor = "#22d3ee";
+    c.shadowBlur = 8 * skala;
+    c.beginPath();
+    for (const t of [P(0, PODY, 0), P(PODX, PODY, 0), P(PODX, 0, 0)]) c.lineTo(...t);
+    c.stroke();
+  }
+  c = ctx;
+}
+
+function crnaRupa() {
+  const x = 84, y = 54;
+  sjaj(x, y, 66, "#f97316", 0.5);
+  const disk = prednji => {
+    for (let i = 0; i < 110; i++) {
+      const r = 27 + sum(i) * 38, kut = sum(i + 200) * 6.283 + T * 34 / r;
+      if ((Math.sin(kut) > 0) !== prednji) continue;
+      sjaj(x + Math.cos(kut) * r, y + Math.sin(kut) * r * 0.24,
+        2.5 + sum(i + 50) * 3.5, r < 42 ? "#fde68a" : "#fb923c", 0.75);
+    }
+  };
+  disk(false);
+  c.fillStyle = "#000";
+  c.beginPath();
+  c.arc(x, y, 21, 0, 7);
+  c.fill();
+  c.strokeStyle = "#fed7aa";
+  c.lineWidth = 1.6;
+  c.stroke();
+  disk(true);
+}
+
+function ispredScene() {
+  const [sx, sy] = P(4.1, 4.6, 0);
+  if (s.lokacija === 0) {                                // lampa koja se njiše
+    const lx = 180 + Math.sin(T * 1.1) * 7;
+    c.strokeStyle = "#0b0f16";
+    c.lineWidth = 1.4;
+    c.beginPath();
+    c.moveTo(180, 0);
+    c.lineTo(lx, 24);
+    c.stroke();
+    poli([[lx - 4, 23], [lx + 4, 23], [lx + 10, 31], [lx - 10, 31]], "#2f7a55");
+    const jacina = manjak ? 0.35 + 0.5 * sum(Math.floor(T * 11)) : 1;
+    sjaj(lx, 33, 22, "#ffe2a0", 0.95 * jacina);
+    sjaj(lx, 135, 165, "#ffcf87", 0.26 * jacina);
+  } else if (s.lokacija === 1) {                         // staklena kupola
+    c.strokeStyle = "rgba(255,255,255,.34)";
+    c.lineWidth = 1.2;
+    for (const rx of [174, 100, 30]) {
+      c.beginPath();
+      c.ellipse(sx, sy, rx, 140, 0, Math.PI, 0);
+      c.stroke();
+    }
+    c.fillStyle = "rgba(190,225,255,.07)";
+    c.beginPath();
+    c.ellipse(sx, sy, 174, 140, 0, Math.PI, 0);
+    c.fill();
+  }
+  const vjetar = [3, 45, 5][s.lokacija];                 // prašina, pijesak, iskre
+  c.fillStyle = ["#ffe9c4", "#ffc9a0", "#c4b5fd"][s.lokacija];
+  for (let i = 0; i < 34; i++) {
+    const x = (sum(i) * SW + T * vjetar * (0.5 + sum(i + 9))) % SW;
+    const y = (sum(i + 70) * SH + Math.sin(T * 0.6 + i) * 9 + SH) % SH;
+    c.globalAlpha = 0.15 + 0.4 * Math.abs(Math.sin(T * 0.8 + i));
+    c.fillRect(x, y, 1.2, 1.2);
+  }
+  c.globalAlpha = 1;
+}
+
+// ===================== GRAFIKA: ANIMACIJA =====================
+const rodjeno = OPREMA.map(() => []);    // kad se koji model pojavio
+let novcici = [];
+
+function pad(a) {                        // pad s malim odskokom, a ide 0..1
+  if (miran || a >= 1) return 0;
+  return a < 0.6 ? (1 - (a / 0.6) ** 2) * 70 : Math.sin((a - 0.6) / 0.4 * Math.PI) * 6;
+}
+
+function nacrtajScenu() {
+  const sirina = Math.round(platno.clientWidth * Math.min(devicePixelRatio || 1, 2.5));
+  if (!sirina) return;
+  if (platno.width !== sirina) {
+    platno.width = sirina;
+    platno.height = Math.round(sirina * SH / SW);
+  }
+  skala = sirina / SW;
+  boje = BOJE[s.lokacija];
+  manjak = ucinak() < 1;
+  const kljuc = s.lokacija + ":" + sirina;
+  if (kljuc !== kljucPozadine) {
+    kljucPozadine = kljuc;
+    slikajPozadinu();
+  }
+
+  c = ctx;
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.globalAlpha = 1;
+  c.drawImage(pozadina, 0, 0);
+  c.setTransform(skala, 0, 0, skala, 0, 0);
+  if (s.lokacija === 2) crnaRupa();
+
+  // od stražnjih prema prednjima, da se pravilno prekrivaju
+  for (const [vrste, y0] of [[[4, 5, 6, 7], 0.2], [[0, 1, 2, 3], 4.25]]) {
+    for (let t = 0; t < PRAGOVI.length; t++) {
+      vrste.forEach((i, stupac) => {
+        if (s.broj[i] < PRAGOVI[t]) { rodjeno[i][t] = undefined; return; }
+        if (rodjeno[i][t] === undefined) rodjeno[i][t] = T;
+        const x = 0.2 + stupac * 2, y = y0 + t * 0.97;
+        ravno(x - 0.08, y - 0.03, 0, 1.85, 0.88, "rgba(0,0,0,.3)");
+        c.save();
+        c.translate(0, -pad((T - rodjeno[i][t]) / 0.6));
+        MODELI[i](x, y, i * 4 + t);
+        c.restore();
+      });
+    }
+  }
+  nacrtajRadnike();
+  ispredScene();
+
+  if (manjak) {
+    c.fillStyle = `rgba(60,0,0,${0.22 + 0.14 * sum(Math.floor(T * 8))})`;
+    c.fillRect(0, 0, SW, SH);
+  }
+
+  novcici = novcici.filter(n => T - n.t < 1);
+  c.textAlign = "center";
+  c.font = "800 13px system-ui, sans-serif";
+  for (const n of novcici) {
+    const a = T - n.t, y = n.y - a * 38;
+    c.globalAlpha = 1 - a * a;
+    c.fillStyle = "#b45309";
+    c.beginPath();
+    c.ellipse(n.x, y + 11, 5 * Math.abs(Math.cos(a * 9)) + 1, 5, 0, 0, 7);
+    c.fill();
+    c.fillStyle = "#fcd34d";
+    c.beginPath();
+    c.ellipse(n.x, y + 10.4, 4 * Math.abs(Math.cos(a * 9)) + 0.6, 4.2, 0, 0, 7);
+    c.fill();
+    c.fillStyle = "#ecfdf5";
+    c.fillText(n.tekst, n.x, y);
+  }
+  c.globalAlpha = 1;
+  c.textAlign = "start";
+}
+
+let zadnjiKadar = -1000;
+function kadar(ms) {
+  requestAnimationFrame(kadar);
+  if (ms - zadnjiKadar < (miran ? 500 : 30)) return;     // štedi bateriju
+  zadnjiKadar = ms;
+  T = miran ? 0 : ms / 1000;
   nacrtajScenu();
 }
 
-let zadnjaScena = "";
-function nacrtajScenu() {
-  // stupac raste na 1, 10, 25 i 50 komada
-  const visine = s.broj.map(n => [1, 10, 25, 50].filter(p => n >= p).length);
-  const opis = s.lokacija + ":" + visine;
-  if (opis === zadnjaScena) return;      // crtaj samo kad se nešto promijeni
-  zadnjaScena = opis;
-  let svg = mjesto().pozadina, k = 0;
-  visine.forEach((v, i) => {
-    const [oblikKomada, lampice] = CRTEZI[i];
-    for (let kat = 0; kat < v; kat++) {
-      svg += `<g transform="translate(${4 + i * 40} ${87 - kat * 18})">${oblikKomada}`
-        + lampice.map(([x, y]) => `<circle class="l" cx="${x}" cy="${y}" r="1.3"
-            style="animation-delay:-${(k++ * 0.37 % 1.6).toFixed(2)}s"/>`).join("")
-        + "</g>";
-    }
-  });
-  el("scena").innerHTML = svg;
+// ===================== POKRETANJE =====================
+function zaradi(x, y) {
+  const iznos = poKliku(), tekst = `+${kratko(iznos)} €`;
+  dodaj(iznos);
+  if (!miran && novcici.length < 25) novcici.push({ x, y, t: T, tekst });
+  prikazi();
+  return tekst;
 }
 
-// --- pokretanje ---
-el("klik").onclick = () => { dodaj(poKliku()); prikazi(); };
+el("klik").onclick = () => {
+  const tekst = zaradi(60 + Math.random() * 240, 110 + Math.random() * 90);
+  if (miran) return;
+  const e = napravi("span", "skok", el("dno"));
+  e.textContent = tekst;
+  e.style.left = 20 + Math.random() * 50 + "%";
+  e.onanimationend = () => e.remove();
+};
+platno.onclick = d => {
+  const r = platno.getBoundingClientRect();
+  zaradi((d.clientX - r.left) / r.width * SW, (d.clientY - r.top) / r.height * SH);
+};
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) { korak(); spremi(); }
 });
@@ -556,6 +1078,7 @@ prikazi();
 setInterval(() => { korak(); prikazi(); }, 100);
 setInterval(radniciRade, 1000);
 setInterval(spremi, 5000);
+requestAnimationFrame(kadar);
 </script>
 </body>
 </html>
